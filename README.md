@@ -19,8 +19,7 @@ Respecto al **audio**, al ser una consola originalmente Mono, la señal se dupli
 ### 📺 Video
 Para el circuito de video, se rescató el diagrama de salida de la *NES Top Loader*, adaptando los componentes y el conexionado base documentado en [ConsoleMods](https://consolemods.org/wiki/NES:Top_Loader_AV_Mod).
 
-*   *[Insertar imagen del diagrama aquí]*
-*   *Análisis del circuito: El transistor actúa como amplificador/buffer para la señal de video nativa de la PPU, estabilizada por la red de resistencias y condensadores.*
+![Diagrama de Conexión](imagenes/Avfamicircuit.png)
 
 > [!NOTE]
 > El diagrama presenta un elemento **FC2**, no es necesario considerarlo.
@@ -56,16 +55,117 @@ Para el tratamiento del audio, se implementó la solución utilizada por el cana
 
 ---
 
-## 🛠️ Solución Ofrecida: Una PCB Personalizada
+## 🛠️ Solución Ofrecida: PCB Personalizada
 
 Hacer este mod cableando los componentes "al aire" (estilo *dead-bug*) suele resultar en un nido de cables desordenado, difícil de mantener y propenso a cortocircuitos dentro de la carcasa de la Famicom. 
 
-Para solucionar esto, diseñé una **PCB ultra compacta** que centraliza todos los componentes de video y audio en un solo lugar.
+Para solucionar esto, se diseñó una **PCB compacta** que centraliza todos los componentes de video y audio en un solo lugar.
 
-*   *[Insertar foto de la PCB sola - Frente y Dorso]*
-*   *[Insertar foto de la PCB ya instalada dentro de la Famicom]*
+<p align="center">
+  <img src="imagenes/PlacaSCF.jpg" width="300">
+  <img src="imagenes/PlacaSCD.jpg" width="300">
+  <img src="imagenes/PlacaCCF.jpg" width="300">
+</p>
 
-### Ventajas de esta solución:
-1.  **Instalación Limpia y Ordenada:** Reduce drásticamente el uso de cables sueltos. Solo necesitas conectar las líneas de alimentación (5V/GND), las entradas desde la PPU/CPU y las salidas al jack de audio/video.
-2.  **Económica:** El costo de fabricación por placa es marginal (aproximadamente $714 CLP), lo que la hace ideal tanto para proyectos personales como para servicios técnicos a gran escala.
-3.  **Acabado Profesional:** Al abrir la consola, el mod se integra de forma natural con la estética del hardware original, aumentando el valor percibido del trabajo.
+> _(Nota: Componentes soldados a mano y a la rápida en el prototipo, ¡perdón por la estética!)_
+
+### 📋 Lista de Componentes (BOM) para la PCB
+| Ref. | Componente | Formato / Tamaño | Valor |
+| :--- | :--- | :--- | :--- |
+| **Q1** | Transistor PNP | SMD (SOT-23) | MMBT3906 |
+| **C1** | Condensador de Tantalio | SMD (Caso C) | 220µF / 10V |
+| **C2** | Condensador Cerámico | SMD (0603) | 560pF |
+| **C3, C4** | Condensador de Tantalio | SMD (Caso B) | 47µF |
+| **R1** | Resistencia | SMD (0603) | 300Ω |
+| **R2** | Resistencia | SMD (0603) | 110Ω |
+| **R3, R4** | Resistencia | SMD (0603) | 3.3kΩ |
+
+### 📌 Pinout y Conexiones
+
+**Entradas (Desde la placa madre a la PCB):**
+* **VIN** ➔ **PIN 21** de la PPU
+* **GND** ➔ Cualquier punto de tierra (GND) en la consola
+* **5V** ➔ Cualquier punto de 5V en la consola
+* **AIN** ➔ **PIN 46** del slot de cartuchos
+
+**Salidas (Desde la PCB al conector TRRS):**
+* **VOUT** ➔ Salida de video hacia el conector
+* **GND** ➔ Al pin de tierra (Sleeve) del conector
+* **R o L** ➔ Salidas de audio. Considere que al ser audio Mono duplicado, no hay canal derecho (Right) ni izquierdo (Left) real; da igual a qué canal del conector sueldes cada uno.
+
+---
+
+### 📸 Ejemplos de Instalación
+
+**Instalación en placa HVC-CPU-07**
+<br>
+<img src="imagenes/Instalacion HVC-CPU-07.jpg" width="400"> 
+
+**Instalación en placa HVC-CPU-GPM-02**
+<br>
+<img src="imagenes/Instalacion HVC-GPM-02.jpg" width="400">
+
+---
+
+## 🪛 Opciones para la Salida de Audio y Video
+
+Existen distintas maneras de sacar la señal de la placa hacia el televisor. A continuación, se detallan las alternativas más utilizadas en la comunidad:
+
+### 1. Conector Jack TRRS 3.5mm con Golilla (Método Recomendado)
+Utiliza un conector jack TRRS de 3.5mm fijado a la carcasa mediante una **golilla plástica M8** (16x1.5mm).
+* **Ventaja:** Al poner la golilla entre la tuerca de 9.5mm y el agujero de la carcasa, se crea un "sándwich" mecánico muy resistente. Distribuye la fuerza, haciendo casi imposible que el conector se hunda o fracture el plástico con los tirones. Da un acabado ultra limpio.
+
+### 2. Fijación Directa con Pegamento
+Consiste en instalar el jack TRRS (u otro conector pequeño) pegándolo directamente a la carcasa original usando cianoacrilato ("La Gotita"), resina epoxi o silicona caliente.
+* **Implicancias:** Es un método rápido y no requiere piezas extra, pero ensucia el trabajo interno, puede dañar irreparablemente el plástico de la consola, y la unión suele ceder y romperse con la tensión de los cables tras un tiempo de uso.
+
+### 3. Cable Directo ("Pigtail")
+Se toma un cable de audio/video estándar, se corta uno de los extremos, se pelan los cables internos y se sueldan directamente a las salidas de la PCB. El cable sale de la consola por alguno de los orificios preexistentes del módulo RF.
+* **Ventaja:** No requiere perforar la carcasa ni comprar conectores de panel.
+* **Implicancias:** El cable queda fijo a la consola de forma permanente. Es obligatorio hacer un nudo ciego en el cable por dentro de la carcasa para que actúe como tope antitirones y no arranque las soldaduras de la PCB.
+
+### 4. Conectores RCA de Panel
+Se instalan conectores RCA hembra individuales (Amarillo para video, Blanco/Rojo para audio) perforando la parte trasera de la carcasa.
+* **Ventaja:** Utiliza el estándar universal de cables RCA sin necesidad de adaptadores TRRS.
+* **Implicancias:** Es el método más destructivo e invasivo, ya que requiere hacer múltiples perforaciones grandes en el plástico original de la Famicom.
+
+---
+
+## 🗺️ Diagrama de Conexionado
+
+A continuación, se detalla gráficamente cómo interconectar la PCB con los puntos clave de la placa madre de la Famicom:
+
+**Para la HVC-CPU-07**
+<p align="center">
+  <img src="imagenes/HVC-CPU-07 pinout.png" width="600">
+</p>
+
+**Para la HVC-CPU-GPM-02**
+<p align="center">
+  <img src="imagenes/HVC-CPU-GPM-02 pinout.png" width="600">
+</p>
+
+> [!IMPORTANT]
+> Para cablear desde la PCB al exterior, se recomienda medir con un multímetro el cable TRRS a conectar y verificar qué punta corresponde a cada anillo del conector antes de soldar.
+
+---
+
+## 📂 Archivos de Fabricación (Open Source)
+
+Este proyecto es de código abierto. Si deseas mandar a fabricar tu propia placa base, puedes descargar el archivo Gerber listo para producción directamente desde la sección de **Releases**:
+
+* 📦 [**Ir a Descargas (Releases)**](https://github.com/artbookconsolas/Famicom-AV-Dual-Mono-Audio/releases/latest)
+
+> [!TIP]
+> **Parámetros recomendados para la fabricación de la PCB:**
+> * **Capas (Layers):** 2
+> * **Grosor (Thickness):** 0.8 mm
+
+---
+
+## 🤝 Créditos y Agradecimientos
+
+Este proyecto no habría sido posible sin el conocimiento compartido por la comunidad de modding retro. Un agradecimiento especial a:
+
+* **[ConsoleMods](https://consolemods.org/)**: Por la excelente documentación del circuito de video original de la NES Top Loader.
+* **[ScruffyLookinRGB](https://www.youtube.com/@ScruffyLookinRGB)**: Por su invaluable técnica de extracción, filtrado y duplicación de audio utilizando el PIN 46 del slot de cartuchos.
