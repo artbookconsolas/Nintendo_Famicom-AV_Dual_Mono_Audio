@@ -167,5 +167,5 @@ Este proyecto es de código abierto. Si deseas mandar a fabricar tu propia placa
 
 Este proyecto no habría sido posible sin el conocimiento compartido por la comunidad de modding retro. Un agradecimiento especial a:
 
-* **[ConsoleMods](https://consolemods.org/)**: Por la excelente documentación del circuito de video original de la NES Top Loader.
-* **[ScruffyLookinRGB](https://www.youtube.com/@ScruffyLookinRGB)**: Por su invaluable técnica de extracción, filtrado y duplicación de audio utilizando el PIN 46 del slot de cartuchos.
+* **[ConsoleMods](https://consolemods.org/)**: Por dar el inicio de dónde buscar información del mod, aparte de suministrar el diagrama de video usado.
+* **[ScruffyLookinRGB](https://www.youtube.com/@ScruffyLookinRGB)**: Por cómo manejó el tema del audio para duplicarlo usando el PIN 46 del slot de cartuchos.
