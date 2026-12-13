@@ -1,0 +1,6 @@
+# Archivos locales y temporales de KiCad
+*.kicad_prl
+*.lck
+*.bak
+*.kicad_*-bak
+.history/
