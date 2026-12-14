@@ -10,9 +10,6 @@
   <a href="https://github.com/artbookconsolas/Nintendo_Famicom-AV_Dual_Mono_Audio/releases/latest">
     <img src="https://img.shields.io/github/v/release/artbookconsolas/Nintendo_Famicom-AV_Dual_Mono_Audio?style=flat-square&amp;label=release" alt="Última release">
   </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/licencia-CERN--OHL--S--2.0-2ea44f?style=flat-square" alt="Licencia CERN-OHL-S-2.0">
-  </a>
   <img src="https://img.shields.io/badge/plataforma-Famicom%20HVC--001-c8102e?style=flat-square" alt="Plataforma: Famicom HVC-001">
   <img src="https://img.shields.io/badge/salida-video%20compuesto%20%2B%20audio%20dual%20mono-1f6feb?style=flat-square" alt="Salida: video compuesto y audio dual mono">
   <img src="https://img.shields.io/badge/PCB-2%20capas%20%C2%B7%200.8%20mm-2ea44f?style=flat-square" alt="PCB de 2 capas y 0.8 mm">
@@ -33,7 +30,6 @@ Este repositorio reúne la documentación técnica del mod y entrega una **PCB d
   - [Video](#video)
   - [Audio](#audio)
 - [Componentes del circuito](#componentes-del-circuito)
-- [Esquema eléctrico](#esquema-eléctrico)
 - [PCB personalizada](#pcb-personalizada)
   - [Lista de materiales (BOM)](#lista-de-materiales-bom)
   - [Pinout y conexiones](#pinout-y-conexiones)
@@ -44,7 +40,6 @@ Este repositorio reúne la documentación técnica del mod y entrega una **PCB d
 - [Opciones para la salida de audio y video](#opciones-para-la-salida-de-audio-y-video)
 - [Fabricación de la PCB](#fabricación-de-la-pcb)
 - [Créditos y agradecimientos](#créditos-y-agradecimientos)
-- [Licencia](#licencia)
 - [Aviso](#aviso)
 
 ---
@@ -78,21 +73,13 @@ En cuanto al **audio**, la Famicom es una consola originalmente mono. La señal 
 - PCB propia con todos los componentes integrados.
 - Lista de materiales (BOM) y pinout de conexiones.
 - Diagramas de instalación para las placas **HVC-CPU-07** y **HVC-CPU-GPM-02**.
-- Esquema eléctrico en SVG y archivos fuente del proyecto KiCad.
 - Archivos Gerber listos para fabricación en la sección de [Releases](https://github.com/artbookconsolas/Nintendo_Famicom-AV_Dual_Mono_Audio/releases/latest).
 
 ### Estructura del repositorio
 
 ```text
 .
-├── .gitignore
-├── LICENSE
-├── NOTICE
 ├── README.md
-├── Kicad/
-│   ├── Mod Av + Audio Famicom.kicad_pcb
-│   ├── Mod Av + Audio Famicom.kicad_pro
-│   └── Mod Av + Audio Famicom.kicad_sch
 └── imagenes/
     ├── Avfamicircuit.png
     ├── HVC-CPU-07 pinout.png
@@ -101,13 +88,8 @@ En cuanto al **audio**, la Famicom es una consola originalmente mono. La señal 
     ├── Instalacion HVC-GPM-02.jpg
     ├── PlacaCCF.jpg
     ├── PlacaSCD.jpg
-    ├── PlacaSCF.jpg
-    ├── esquema-electrico-kicad.png
-    └── esquema-electrico-kicad.svg
+    └── PlacaSCF.jpg
 ```
-
-> [!NOTE]
-> Los archivos locales de KiCad (`*.kicad_prl`, `*.lck` y `.history/`) se ignoran mediante `.gitignore`; no forman parte del diseño.
 
 ---
 
@@ -167,23 +149,6 @@ Para el tratamiento del audio se implementó la solución utilizada por el canal
 
 > [!NOTE]
 > En la PCB el filtro se repite para cada canal: **R3/R4** (3.3 kΩ) y **C3/C4** (47 µF).
-
----
-
-## Esquema eléctrico
-
-<p align="center">
-  <a href="imagenes/esquema-electrico-kicad.svg">
-    <img src="imagenes/esquema-electrico-kicad.png" alt="Esquema eléctrico del mod de video compuesto y audio dual mono" width="900">
-  </a>
-</p>
-
-<p align="center">
-  <sub>Haz clic en la imagen para abrir el SVG vectorial. Archivos fuente: <a href="Kicad/">Kicad/</a>.</sub>
-</p>
-
-> [!NOTE]
-> El esquema está dibujado en KiCad y sigue el circuito de video oficial de Nintendo (2SA937) y el filtrado de audio del PIN 46. La licencia cubre el dibujo y la adaptación del autor; el diseño original de Nintendo queda excluido (ver [Licencia](#licencia)).
 
 ---
 
@@ -286,7 +251,7 @@ A continuación se muestra gráficamente cómo interconectar la PCB con los punt
 > Los diagramas están documentados para las revisiones **HVC-CPU-07** y **HVC-CPU-GPM-02**. Otras revisiones de la Famicom pueden variar; verifica siempre el pinout de la PPU y del slot antes de soldar.
 
 > [!WARNING]
-> Las fotografías base de estos diagramas de pinout provienen de terceros (Google Imágenes) y **no están cubiertas por la licencia del proyecto**. Se incluyen únicamente como referencia visual; consulta el [`NOTICE`](NOTICE) para más detalles.
+> Las fotografías base de estos diagramas provienen de terceros (Google Imágenes) y pertenecen a sus autores. Se incluyen únicamente como referencia visual; no se reclaman como propias.
 
 ---
 
@@ -334,20 +299,9 @@ Se instalan conectores RCA hembra individuales (amarillo para video, blanco/rojo
 
 ## Fabricación de la PCB
 
-Este proyecto es de hardware abierto y se publica bajo **CERN-OHL-S-2.0**. Si deseas fabricar tu propia PCB, puedes descargar el **archivo Gerber listo para producción** desde la sección de Releases:
+Si deseas fabricar tu propia PCB, puedes descargar el **archivo Gerber listo para producción** desde la sección de Releases:
 
 - 📦 [**Descargar la última versión (Releases)**](https://github.com/artbookconsolas/Nintendo_Famicom-AV_Dual_Mono_Audio/releases/latest)
-
-**Archivos fuente y esquema:**
-
-| Recurso | Enlace |
-| :--- | :--- |
-| Proyecto KiCad (esquema + PCB) | [`Kicad/`](Kicad/) |
-| Esquema eléctrico vectorial | [`esquema-electrico-kicad.svg`](imagenes/esquema-electrico-kicad.svg) |
-| Vista previa del esquema | [`esquema-electrico-kicad.png`](imagenes/esquema-electrico-kicad.png) |
-
-> [!TIP]
-> Abre `Kicad/Mod Av + Audio Famicom.kicad_pro` con **KiCad 10 o superior** para editar el esquema y la PCB. Los archivos `*.kicad_prl` y `*.lck` son locales y no se incluyen.
 
 **Parámetros recomendados para la fabricación:**
 
@@ -370,31 +324,8 @@ Este proyecto no habría sido posible sin el conocimiento compartido por la comu
 
 ---
 
-## Licencia
-
-El diseño hardware y el material original de este repositorio se publican bajo la **CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S-2.0)**. El texto completo está en [`LICENSE`](LICENSE).
-
-El proyecto KiCad ([`Kicad/`](Kicad/)) y la exportación del esquema ([`esquema-electrico-kicad.svg`](imagenes/esquema-electrico-kicad.svg)) forman parte del material cubierto.
-
-Quedan **fuera de la licencia**:
-
-- `imagenes/Avfamicircuit.png`, por ser un diagrama de referencia de Nintendo/ConsoleMods.
-- `imagenes/HVC-CPU-07 pinout.png` y `imagenes/HVC-CPU-GPM-02 pinout.png`, porque las fotografías base son de terceros (Google Imágenes); se mantienen solo como referencia visual.
-- Las marcas, logotipos, el diseño original de la Famicom y cualquier material gráfico de Nintendo.
-- Cualquier material de terceros no listado en [`NOTICE`](NOTICE).
-
-Consulta [`NOTICE`](NOTICE) para el detalle de los archivos cubiertos y excluidos.
-
-> [!NOTE]
-> El diseño de la PCB se basa en el circuito de video oficial de Nintendo (2SA937, Twin Famicom) y en la documentación de ConsoleMods. La licencia cubre las contribuciones originales del autor, no el diseño original de Nintendo.
-
-> [!IMPORTANT]
-> Para cumplir correctamente con CERN-OHL-S, el **Complete Source** del hardware debe incluir los archivos fuente del proyecto (KiCad: esquema, PCB, símbolos y footprints), no solo los Gerbers. Los Gerbers son el archivo de fabricación, no la forma preferida para modificar el diseño.
-
----
-
 ## Aviso
 
-Este es un proyecto personal de documentación y hardware abierto, **no afiliado a Nintendo**. *Famicom* y *Nintendo* son marcas registradas de sus respectivos propietarios.
+Este es un proyecto personal de documentación técnica, **no afiliado a Nintendo**. *Famicom* y *Nintendo* son marcas registradas de sus respectivos propietarios.
 
 El mod requiere modificar hardware original y no está exento de riesgos. Verifica tu revisión de placa, comprueba el pinout con un multímetro y realiza el montaje con cuidado. El autor no se hace responsable de daños derivados de una instalación incorrecta.
