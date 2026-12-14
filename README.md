@@ -129,26 +129,14 @@ Para el tratamiento del audio se implementó la solución utilizada por el canal
 
 | Componente | Tipo / Valor | Función |
 | :--- | :--- | :--- |
-| **Q1** | Transistor PNP 2SA937 (Nintendo / Twin Famicom) | Amplificador de video |
+| **Q1** | Transistor PNP 2SA937 | Amplificador de video |
 | **R5** | Resistencia 300 Ω | Polarización |
 | **R6** | Resistencia 110 Ω | Ajuste de impedancia |
 | **C5** | Condensador polarizado 220 µF (6.3 V) | Acoplamiento de salida (*DC block*) |
 | **C6** | Condensador cerámico 560 pF | Filtro de brillo / *jailbars* |
 
 > [!NOTE]
-> **El diagrama teórico y la PCB son dos cosas distintas.** Los designadores de esta tabla corresponden al **esquema teórico** (R5, R6, C5, C6). El **2SA937** es el transistor PNP que Nintendo usa en su circuito de video oficial, presente en la Twin Famicom; no es una elección arbitraria del mod.
->
-> La **PCB** no monta ese transistor: adapta el circuito con un **MMBT3906** (PNP, SOT-23) como **aproximación artesanal** para SMD, y renumera los componentes como R1, R2, C1 y C2. Del mismo modo, C5 es de 6.3 V en el esquema y C1 es de 10 V en la PCB.
-
-### Circuito de audio
-
-| Componente | Valor | Función |
-| :--- | :--- | :--- |
-| **Resistencia** | 3.3 kΩ | Filtrado de la señal |
-| **Condensador polarizado** | 47 µF | Acoplamiento y eliminación del voltaje continuo |
-
-> [!NOTE]
-> En la PCB el filtro se repite para cada canal: **R3/R4** (3.3 kΩ) y **C3/C4** (47 µF).
+> **El diagrama teórico y la PCB son dos cosas distintas.** Los designadores de esta tabla corresponden al **esquema teórico** (R5, R6, C5, C6). El **2SA937** es el transistor PNP que Nintendo usa en su circuito de video oficial; no es una elección arbitraria del mod.
 
 ---
 
